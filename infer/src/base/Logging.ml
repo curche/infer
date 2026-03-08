@@ -40,7 +40,8 @@ let dup_formatter fmt1 fmt2 =
         ; out_spaces=
             (fun n ->
               out_funs1.out_spaces n ;
-              out_funs2.out_spaces n ) } )
+              out_funs2.out_spaces n )
+        ; out_width=out_funs1.out_width } )
 
 
 (* can be set up to emit to a file later on *)
