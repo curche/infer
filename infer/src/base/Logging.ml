@@ -92,8 +92,9 @@ let mk_file_formatter file_fmt category0 =
         print_prefix_if_newline () ;
         out_functions_orig.out_spaces n
       in
+      let out_width = out_functions_orig.out_width in
       F.formatter_of_out_functions
-        {F.out_string; out_flush= out_functions_orig.out_flush; out_indent; out_newline; out_spaces} )
+        {F.out_string; out_flush= out_functions_orig.out_flush; out_indent; out_newline; out_spaces; out_width} )
 
 
 let color_console ?(use_stdout = false) scheme =
