@@ -19,7 +19,7 @@ module Make_from_Comparer (Key : sig
   include NSComparer.S with type t := t
 end) =
 struct
-  module M = Map.Make [@inlined] (Key)
+  module M = Map.Make [@inlined hint] (Key)
 
   type key = Key.t
 

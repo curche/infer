@@ -18,7 +18,7 @@ module Make_from_Comparer (Elt : sig
   include NSComparer.S with type t := t
 end) =
 struct
-  module S = Set.Make [@inlined] (Elt)
+  module S = Set.Make [@inlined hint] (Elt)
 
   type elt = Elt.t
 
