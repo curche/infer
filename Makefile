@@ -495,7 +495,7 @@ byte_infer: byte
 
 .PHONY: opt
 opt:
-	$(QUIET)$(MAKE) BUILD_MODE=opt infer
+	$(QUIET)$(MAKE) BUILD_MODE=dev infer
 
 .PHONY: clang_setup
 clang_setup:
