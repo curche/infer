@@ -52,18 +52,7 @@ let hash_normalize_of_core_type ~loc ct =
   | Ptyp_constr ({txt= Lident "list"}, [{ptyp_desc= Ptyp_constr (l, [])}]) ->
       (* option type *)
       hash_normalize_of_longident ~loc ~suffix:"_list" l.txt
-  | Ptyp_constr _
-  | Ptyp_any
-  | Ptyp_var _
-  | Ptyp_arrow _
-  | Ptyp_tuple _
-  | Ptyp_object _
-  | Ptyp_class _
-  | Ptyp_alias _
-  | Ptyp_variant _
-  | Ptyp_poly _
-  | Ptyp_package _
-  | Ptyp_extension _ ->
+  | _ ->
       raise
         (BadType
            (Location.error_extensionf ~loc "Could not get normalizer for type %s@\n"

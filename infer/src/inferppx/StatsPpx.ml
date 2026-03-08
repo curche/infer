@@ -14,18 +14,7 @@ let destruct_stats_field_type ~loc pld_type =
   match pld_type.ptyp_desc with
   | Ptyp_constr ({txt= Ldot (module_names, type_name)}, _) ->
       Ok (module_names, type_name)
-  | Ptyp_any
-  | Ptyp_var _
-  | Ptyp_arrow _
-  | Ptyp_tuple _
-  | Ptyp_constr _
-  | Ptyp_object _
-  | Ptyp_class _
-  | Ptyp_alias _
-  | Ptyp_variant _
-  | Ptyp_poly _
-  | Ptyp_package _
-  | Ptyp_extension _ ->
+  | _ ->
       Error
         (Location.error_extensionf ~loc
            "ERROR: Unsupported type, please define a module for your type. Only types of the form \

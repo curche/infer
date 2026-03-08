@@ -24,17 +24,7 @@ let fun_of_core_type ~loc fun_name ct =
   match ct.ptyp_desc with
   | Ptyp_constr (l, _) ->
       fun_of_longident fun_name l.txt |> Loc.make ~loc
-  | Ptyp_any
-  | Ptyp_var _
-  | Ptyp_arrow _
-  | Ptyp_tuple _
-  | Ptyp_object _
-  | Ptyp_class _
-  | Ptyp_alias _
-  | Ptyp_variant _
-  | Ptyp_poly _
-  | Ptyp_package _
-  | Ptyp_extension _ ->
+  |  _ ->
       assert false
 
 
