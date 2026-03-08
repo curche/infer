@@ -332,11 +332,15 @@ let pp_of_type_decl ~with_path (td : type_declaration) : value_binding =
         [%e printer]] in
     let printer = Tools.poly_fun_of_type_decl td printer in
     let constraint_ =
-      Ast_helper.Typ.poly (td.ptype_params |> List.map begin
+      let params = (td.ptype_params |> List.map begin
         fun (ty, _) : string Location.loc ->
           { loc = ty.ptyp_loc; txt = Tools.var_of_type ty }
-      end)
-        (type_of_type_decl td) in
+      end) in
+      let ty = (type_of_type_decl td) in
+      match params with
+      | [] -> ty
+      | _ -> Ast_helper.Typ.poly params ty
+    in
     Ast_helper.Vb.mk
       ~attrs:[Ast_helper.Attr.mk
         { loc; txt = "ocaml.warning" } (PStr [%str "-39"])]
